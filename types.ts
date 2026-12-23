@@ -1,9 +1,18 @@
 import React from 'react';
 
+export interface ProjectStep {
+  title: string;
+  detail: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   description: string;
+  detailedOverview?: string[];
+  features?: string[];
+  architectureSteps?: ProjectStep[];
+  reliability?: string[];
   technologies: string[];
   imageUrl?: string;
   liveDemoUrl?: string;
@@ -27,7 +36,9 @@ export interface SkillCategory {
 export interface Experience {
   company: string;
   role: string;
+  employmentType: 'Full-Time' | 'Internship';
   duration: string;
+  summary?: string;
   description: string[];
 }
 

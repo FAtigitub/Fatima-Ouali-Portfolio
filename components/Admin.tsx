@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { getProjects, addProject, deleteProject, updateProject, getSkills, updateSkills, getExperience, updateExperience } from '../services/projectService';
 import { Project, SkillCategory, Experience } from '../types';
-import { XIcon } from './Icons';
+import { ArrowLeftIcon, XIcon } from './Icons';
 
 const AdminDashboard: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -31,7 +32,9 @@ const AdminDashboard: React.FC = () => {
   const [newExperience, setNewExperience] = useState<Experience>({
     company: '',
     role: '',
+    employmentType: 'Full-Time',
     duration: '',
+    summary: '',
     description: [],
   });
   const [expDescInput, setExpDescInput] = useState('');
@@ -190,26 +193,31 @@ const AdminDashboard: React.FC = () => {
   };
 
   const resetExpForm = () => {
-    setNewExperience({ company: '', role: '', duration: '', description: [] });
+    setNewExperience({ company: '', role: '', employmentType: 'Internship', duration: '', summary: '', description: [] });
     setExpDescInput('');
     setEditingExpIndex(null);
   };
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark-bg">
-        <div className="bg-dark-card p-8 rounded-xl border border-gray-800 shadow-2xl w-96">
-          <h2 className="text-2xl font-bold text-white mb-6 text-center">Admin Access</h2>
-          <form onSubmit={handleLogin}>
+      <div className="min-h-screen flex items-center justify-center bg-dark-bg px-5">
+        <div className="app-card p-8 rounded-2xl w-full max-w-sm">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-mono text-primary-400 hover:text-white mb-6 transition-colors">
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
+            <span>Back to Portfolio</span>
+          </Link>
+          <h2 className="text-2xl font-serif text-white mb-2">Admin Access</h2>
+          <p className="text-xs text-dark-muted mb-6">Sign in to manage projects, skills, and experience.</p>
+          <form onSubmit={handleLogin} className="space-y-4">
             <input
               type="password"
               placeholder="Enter Password"
-              className="w-full p-3 mb-4 bg-gray-800 border border-gray-700 rounded text-white"
+              className="w-full px-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-white text-sm placeholder-gray-500 focus:border-primary-400/50 outline-none"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <button className="w-full bg-primary-600 text-white py-3 rounded hover:bg-primary-700">
-              Login
+            <button className="w-full bg-white text-black font-semibold text-sm py-3 rounded-full hover:bg-primary-400 transition-colors">
+              Sign In
             </button>
           </form>
         </div>
@@ -218,26 +226,31 @@ const AdminDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-dark-bg p-8">
+    <div className="min-h-screen bg-dark-bg p-6 sm:p-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-          <div className="flex space-x-4">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
+          <div className="flex items-center gap-4">
+            <Link to="/" className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-gray-300 hover:text-white hover:border-white/25 transition-colors" aria-label="Back to portfolio">
+              <ArrowLeftIcon className="h-4 w-4" />
+            </Link>
+            <h1 className="text-2xl sm:text-3xl font-serif text-white">Dashboard</h1>
+          </div>
+          <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1">
             <button 
               onClick={() => setActiveTab('projects')}
-              className={`px-4 py-2 rounded ${activeTab === 'projects' ? 'bg-primary-600 text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`px-4 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors ${activeTab === 'projects' ? 'bg-primary-500 text-black font-medium' : 'text-gray-400 hover:text-white'}`}
             >
               Projects
             </button>
             <button 
               onClick={() => setActiveTab('skills')}
-              className={`px-4 py-2 rounded ${activeTab === 'skills' ? 'bg-primary-600 text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`px-4 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors ${activeTab === 'skills' ? 'bg-primary-500 text-black font-medium' : 'text-gray-400 hover:text-white'}`}
             >
               Skills
             </button>
             <button 
               onClick={() => setActiveTab('experience')}
-              className={`px-4 py-2 rounded ${activeTab === 'experience' ? 'bg-primary-600 text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`px-4 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors ${activeTab === 'experience' ? 'bg-primary-500 text-black font-medium' : 'text-gray-400 hover:text-white'}`}
             >
               Experience
             </button>
@@ -386,6 +399,7 @@ const AdminDashboard: React.FC = () => {
                 <thead className="bg-gray-800 text-gray-400">
                   <tr>
                     <th className="p-4">Role</th>
+                    <th className="p-4">Type</th>
                     <th className="p-4">Company</th>
                     <th className="p-4">Duration</th>
                     <th className="p-4 text-right">Actions</th>
@@ -395,6 +409,11 @@ const AdminDashboard: React.FC = () => {
                   {experience.map((exp, idx) => (
                     <tr key={idx} className="hover:bg-gray-800/50 text-gray-300">
                       <td className="p-4 font-medium text-white">{exp.role}</td>
+                      <td className="p-4">
+                        <span className={`px-2 py-1 text-xs rounded border ${exp.employmentType === 'Full-Time' ? 'bg-primary-900/30 text-primary-300 border-primary-500/40' : 'bg-gray-700 text-gray-300 border-gray-600'}`}>
+                          {exp.employmentType}
+                        </span>
+                      </td>
                       <td className="p-4">{exp.company}</td>
                       <td className="p-4 text-sm text-gray-400">{exp.duration}</td>
                       <td className="p-4 text-right space-x-2">
@@ -518,6 +537,14 @@ const AdminDashboard: React.FC = () => {
                 value={newExperience.role}
                 onChange={(e) => setNewExperience({ ...newExperience, role: e.target.value })}
               />
+              <select
+                className="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white"
+                value={newExperience.employmentType}
+                onChange={(e) => setNewExperience({ ...newExperience, employmentType: e.target.value as 'Full-Time' | 'Internship' })}
+              >
+                <option value="Full-Time">Full-Time Position</option>
+                <option value="Internship">Internship</option>
+              </select>
               <input
                 className="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white"
                 placeholder="Company Name"
@@ -527,10 +554,17 @@ const AdminDashboard: React.FC = () => {
               />
               <input
                 className="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white"
-                placeholder="Duration (e.g. Jan 2023 - Present)"
+                placeholder="Duration (e.g. April 2026 – December 2026)"
                 required
                 value={newExperience.duration}
                 onChange={(e) => setNewExperience({ ...newExperience, duration: e.target.value })}
+              />
+              <textarea
+                className="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white"
+                placeholder="Short Summary (optional)"
+                rows={2}
+                value={newExperience.summary || ''}
+                onChange={(e) => setNewExperience({ ...newExperience, summary: e.target.value })}
               />
               <textarea
                 className="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white"

@@ -1,157 +1,242 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRightIcon } from './Icons';
-import { INITIAL_PROJECTS, FEATURED_PROJECT_IDS } from '../constants';
+import { ArrowRightIcon, ArrowUpRightIcon, BoltIcon, CpuIcon, CodeIcon } from './Icons';
+import { INITIAL_PROJECTS, FEATURED_PROJECT_IDS, CONTACT_INFO } from '../constants';
 
 const Hero: React.FC = () => {
   const featuredProjects = INITIAL_PROJECTS.filter(p => FEATURED_PROJECT_IDS.includes(p.id));
 
-  return (
-    <div className="bg-dark-bg min-h-screen relative overflow-x-hidden selection:bg-primary-500/30">
-      
-      {/* Background Gradients */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary-900/20 rounded-full blur-[120px] opacity-50"></div>
-        <div className="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[100px] opacity-30"></div>
-      </div>
+  const focusAreas = [
+    {
+      icon: <BoltIcon className="h-5 w-5" />,
+      title: 'Workflow Automation',
+      text: 'Building n8n workflows with self-hosted Ollama models, webhook checks, retries, and archiving.',
+    },
+    {
+      icon: <CpuIcon className="h-5 w-5" />,
+      title: 'OCR, RAG & Analytics',
+      text: 'Extracting data from invoices and fuel tickets, building RAG assistants, and conversational reporting.',
+    },
+    {
+      icon: <CodeIcon className="h-5 w-5" />,
+      title: 'Web & Backend',
+      text: 'Developing APIs and web applications with FastAPI, Django, Node.js, React, PostgreSQL, MySQL, and MongoDB.',
+    },
+  ];
 
-      {/* --- HEADER SECTION --- */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-32 lg:pt-40 pb-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          
-          {/* Text Column */}
-          <div className="lg:col-span-7 flex flex-col justify-center animate-slide-up" style={{ animationDelay: '0.1s' }}>
-            <div className="inline-flex items-center space-x-3 mb-8 bg-white/5 w-fit px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+  return (
+    <div className="min-h-screen bg-dark-bg relative overflow-hidden">
+      {/* Subtle Grid Pattern */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.025]"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+        }}
+      ></div>
+
+      {/* HERO SECTION */}
+      <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.18fr_.82fr] gap-12 lg:gap-16 items-center">
+          <div className="animate-slide-up">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-primary-400/25 bg-primary-500/[0.07] px-3.5 py-1.5 mb-7 backdrop-blur-md">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-400"></span>
               </span>
-              <span className="font-mono text-primary-300 text-xs tracking-wider uppercase">Available for new projects</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary-300">
+                Open to new roles
+              </span>
             </div>
-            
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium text-white leading-[1.1] mb-8 tracking-tight">
-              Designing <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-blue-400 italic">Intelligence</span> <br />
-              For Business
+
+            <p className="mb-3 text-xs font-mono uppercase tracking-[0.22em] text-dark-muted">
+              {CONTACT_INFO.location}
+            </p>
+            <h1 className="text-[clamp(2.65rem,5.6vw,4.9rem)] font-serif leading-[1.05] tracking-[-0.025em] text-white">
+              Fatima Ouali
+              <span className="block mt-1.5 italic text-primary-400">Software &amp; AI</span>
+              <span className="block">Engineer.</span>
             </h1>
-            
-            <p className="text-lg md:text-xl text-dark-muted max-w-xl leading-relaxed mb-10 font-light border-l-2 border-primary-500/30 pl-6">
-              I am <span className="text-white font-medium">Fatima Ouali</span>. 
-              I engineer automated workflows, build intelligent agents, and develop full-stack solutions 
-              that solve real-world complexity.
+
+            <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-dark-muted font-light">
+              Computer engineer passionate about artificial intelligence, automation, and software development. I build practical applications and workflows that solve real problems.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-6">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 to="/portfolio"
-                className="w-full sm:w-auto group relative inline-flex items-center justify-center px-8 py-4 overflow-hidden font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-all duration-300 shadow-lg shadow-primary-900/20"
+                className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-black transition-all duration-200 hover:bg-primary-400"
               >
-                <span className="relative flex items-center gap-3">
-                  View All Projects
-                  <ArrowRightIcon />
-                </span>
+                <span>View Projects</span>
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-              <Link 
-                to="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 font-medium text-dark-muted hover:text-white transition-colors border-b border-transparent hover:border-white/20"
+              <Link
+                to="/about"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.02] px-6 text-sm font-medium text-white transition-all duration-200 hover:border-white/35 hover:bg-white/[0.06]"
               >
-                Contact Me
+                About Me
               </Link>
+              <a
+                href={CONTACT_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-white/10 px-5 text-sm font-medium text-gray-300 transition-all duration-200 hover:border-primary-400/40 hover:text-primary-300"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
-          {/* Image Column */}
-          <div className="lg:col-span-5 relative animate-slide-up" style={{ animationDelay: '0.3s' }}>
-             <div className="relative w-full max-w-md mx-auto">
-                {/* Decorative Elements */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-primary-500/20 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-tr from-blue-500/20 to-transparent rounded-full blur-2xl"></div>
-                
-                {/* Main Image Container */}
-                <div className="relative rounded-2xl overflow-hidden bg-dark-card border border-white/10 shadow-2xl shadow-black/50 group">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
-                  
-                  {/* Image */}
-                  <img 
-                    src="/fatima.png" 
-                    alt="Fatima Ouali" 
-                    className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105 grayscale-[20%] group-hover:grayscale-0"
-                    onError={(e) => {
-                      // Fallback if image not found
-                      (e.target as HTMLImageElement).src = "https://ui-avatars.com/api/?name=Fatima+Ouali&background=0D8ABC&color=fff&size=500";
-                    }}
-                  />
-                  
-                  {/* Floating Card Info */}
-                  <div className="absolute bottom-6 left-6 right-6 z-20">
-                    <div className="bg-white/10 backdrop-blur-md border border-white/10 p-4 rounded-xl">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-mono text-[10px] text-primary-300 uppercase tracking-widest bg-primary-900/50 px-2 py-1 rounded">Latest Role</span>
-                        <div className="flex gap-1">
-                          <div className="w-2 h-2 rounded-full bg-red-500/50"></div>
-                          <div className="w-2 h-2 rounded-full bg-yellow-500/50"></div>
-                          <div className="w-2 h-2 rounded-full bg-green-500/50"></div>
-                        </div>
-                      </div>
-                      <div className="text-white font-serif text-lg leading-tight">Ark-x Talent Solutions</div>
-                      <div className="text-gray-300 text-xs mt-1">AI Automation Intern</div>
-                    </div>
-                  </div>
+          {/* Portrait Card */}
+          <div className="relative mx-auto w-full max-w-[390px] animate-slide-up" style={{ animationDelay: '0.12s' }}>
+            <div className="absolute -inset-2.5 rounded-[2rem] border border-white/[0.06] pointer-events-none"></div>
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-dark-card shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
+              <img
+                src="/fatima.png"
+                alt="Fatima Ouali"
+                className="aspect-[4/5] w-full object-cover object-top"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src =
+                    'https://ui-avatars.com/api/?name=Fatima+Ouali&background=134e4a&color=fff&size=500';
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07090b] via-[#07090b]/25 to-transparent"></div>
+              <div className="absolute bottom-0 inset-x-0 p-6">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-px w-5 bg-primary-400"></span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary-300">
+                    Latest Role · Full-Time
+                  </span>
                 </div>
-
-                {/* Background Offset Border */}
-                <div className="absolute inset-0 border-2 border-primary-500/20 rounded-2xl transform translate-x-4 translate-y-4 -z-10"></div>
-             </div>
+                <p className="font-serif text-xl sm:text-2xl text-white">AI Automation Engineer</p>
+                <p className="mt-1 text-xs sm:text-sm text-gray-300">Qualiso · April 2026 – December 2026</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* --- FEATURED WORK PREVIEW --- */}
-      <div className="bg-dark-surface py-24 border-t border-white/5 relative">
-        {/* Background Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-full bg-primary-900/5 blur-[100px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-             <div>
-                <h2 className="text-3xl md:text-4xl font-serif text-white mb-3">Selected Works</h2>
-                <p className="text-dark-muted font-light text-base max-w-md">A curated selection of projects demonstrating AI integration and automation capabilities.</p>
-             </div>
-             <Link to="/portfolio" className="group flex items-center gap-2 text-primary-400 hover:text-white text-xs font-mono uppercase tracking-widest mt-6 md:mt-0 transition-colors">
-               View Full Portfolio 
-               <span className="transform group-hover:translate-x-1 transition-transform">→</span>
-             </Link>
-           </div>
-
-           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {featuredProjects.map((project) => (
-                <Link to={`/project/${project.id}`} key={project.id} className="group block h-full">
-                   <div className="relative aspect-[4/3] bg-dark-card overflow-hidden rounded-lg mb-5 border border-white/5 group-hover:border-primary-500/30 transition-colors shadow-lg group-hover:shadow-primary-900/10">
-                      <div className="absolute inset-0 bg-primary-900/20 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay"></div>
-                      <img 
-                        src={project.imageUrl} 
-                        alt={project.title} 
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100" 
-                      />
-                   </div>
-                   <div className="space-y-2">
-                     <div className="flex justify-between items-start">
-                        <h3 className="text-xl font-medium text-white group-hover:text-primary-400 transition-colors">{project.title}</h3>
-                        <ArrowRightIcon className="w-5 h-5 text-dark-muted group-hover:text-primary-400 transform -translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all" />
-                     </div>
-                     <p className="text-dark-muted text-sm line-clamp-2 font-light leading-relaxed">{project.description}</p>
-                     <div className="flex flex-wrap gap-2 pt-2">
-                        {project.technologies.slice(0, 3).map((tech, idx) => (
-                           <span key={idx} className="text-[10px] font-mono bg-white/5 border border-white/10 px-2 py-1 rounded text-gray-300 group-hover:border-primary-500/30 transition-colors">{tech}</span>
-                        ))}
-                     </div>
-                   </div>
-                </Link>
-              ))}
-           </div>
+      {/* FOCUS AREAS */}
+      <section className="relative z-10 border-t border-white/[0.06] bg-dark-surface/60">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 lg:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {focusAreas.map((item, idx) => (
+              <div key={idx} className="app-card app-card-hover rounded-2xl p-6 sm:p-7">
+                <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-primary-400/20 bg-primary-500/10 text-primary-300">
+                  {item.icon}
+                </div>
+                <h3 className="font-sans text-base font-semibold text-white mb-2">{item.title}</h3>
+                <p className="text-sm text-dark-muted font-light leading-relaxed">{item.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
+      {/* FEATURED WORK PREVIEW */}
+      <section className="relative z-10 bg-dark-bg py-20 lg:py-24 border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary-400 mb-2.5">
+                Qualiso · Full-Time Role
+              </p>
+              <h2 className="text-3xl md:text-4xl font-serif text-white mb-2.5">Featured Projects</h2>
+              <p className="text-dark-muted font-light text-sm md:text-base max-w-lg">
+                Three main pipelines I built at Qualiso covering conversational analytics, OCR, and recruitment automation.
+              </p>
+            </div>
+            <Link
+              to="/portfolio"
+              className="group inline-flex items-center gap-2 text-primary-400 hover:text-white text-xs font-mono uppercase tracking-[0.16em] transition-colors self-start md:self-auto"
+            >
+              <span>See All Projects</span>
+              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredProjects.map((project) => (
+              <Link to={`/project/${project.id}`} key={project.id} className="group block h-full">
+                <article className="app-card app-card-hover h-full flex flex-col rounded-2xl overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-dark-card">
+                    <img
+                      src={project.imageUrl}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 bg-dark-bg/80 backdrop-blur-md text-[10px] font-mono text-primary-300 border border-white/10 rounded-full uppercase tracking-wider">
+                        {project.category}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <h3 className="font-sans text-base font-semibold text-white group-hover:text-primary-300 transition-colors mb-2 leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-dark-muted text-sm line-clamp-3 font-light leading-relaxed mb-5 flex-grow">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pb-4 border-b border-white/[0.06]">
+                      {project.technologies.slice(0, 3).map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[10px] font-mono bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 rounded-md text-gray-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 3 && (
+                        <span className="text-[10px] font-mono text-gray-500 px-1 py-0.5">
+                          +{project.technologies.length - 3}
+                        </span>
+                      )}
+                    </div>
+                    <div className="pt-3.5 flex items-center justify-between text-xs font-medium text-gray-400 group-hover:text-primary-300 transition-colors">
+                      <span>View details</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </article>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BOTTOM CTA STRIP */}
+      <section className="relative z-10 border-t border-white/[0.06] bg-dark-surface/50">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-16">
+          <div className="app-card rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-serif text-white mb-2">Want to know more?</h2>
+              <p className="text-sm sm:text-base text-dark-muted font-light max-w-lg">
+                Browse my experience, technical skills, or reach out directly via email or LinkedIn.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/skills"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white hover:border-white/35 hover:bg-white/[0.05] transition-colors"
+              >
+                Explore Skills
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-black hover:bg-primary-400 transition-colors"
+              >
+                <span>Get in Touch</span>
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

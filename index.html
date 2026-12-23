@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fatima Ouali | AI Engineer & Automation Specialist</title>
+    <title>Fatima Ouali | Software &amp; AI Engineer</title>
+    <meta name="description" content="Portfolio of Fatima Ouali — Computer engineer focused on artificial intelligence, automation, and software development. Based in Casablanca, Morocco." />
+    <meta property="og:title" content="Fatima Ouali | Software &amp; AI Engineer" />
+    <meta property="og:description" content="Computer engineer focused on artificial intelligence, automation, and software development." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#07090b" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1414'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%232dd4bf' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%232dd4bf'%3EFO%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -25,22 +34,22 @@
                 950: '#042f2e',
               },
               dark: {
-                bg: '#050505',
-                surface: '#0a0a0a',
-                card: '#111111',
-                border: '#222222',
-                text: '#e5e5e5',
-                muted: '#a3a3a3'
+                bg: '#07090b',
+                surface: '#0c1013',
+                card: '#11161a',
+                border: '#1f282f',
+                text: '#eef2f5',
+                muted: '#94a3b0'
               }
             },
             fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              serif: ['Playfair Display', 'serif'],
-              mono: ['JetBrains Mono', 'monospace'],
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              serif: ['Playfair Display', 'Georgia', 'serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
             },
             animation: {
-              'fade-in': 'fadeIn 0.8s ease-out forwards',
-              'slide-up': 'slideUp 0.8s ease-out forwards',
+              'fade-in': 'fadeIn 0.45s ease-out forwards',
+              'slide-up': 'slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards',
             },
             keyframes: {
               fadeIn: {
@@ -48,7 +57,7 @@
                 '100%': { opacity: '1' },
               },
               slideUp: {
-                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '0%': { opacity: '0', transform: 'translateY(16px)' },
                 '100%': { opacity: '1', transform: 'translateY(0)' },
               }
             }
@@ -57,69 +66,105 @@
       }
     </script>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap');
-      
+      html {
+        background-color: #07090b;
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
       body {
-        font-family: 'Inter', sans-serif;
-        background-color: #050505;
-        color: #e5e5e5;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #07090b;
+        color: #eef2f5;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
       }
 
-      /* Noise Texture Overlay */
-      .bg-noise {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 50;
-        opacity: 0.03;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      }
-
-      h1, h2, h3, h4, h5, h6 {
-        font-family: 'Playfair Display', serif;
+      h1, h2, h3 {
+        font-family: 'Playfair Display', Georgia, serif;
       }
 
       .font-mono {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
       }
 
-      html {
-        scroll-behavior: smooth;
+      /* Subtle grain overlay */
+      .bg-noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 40;
+        opacity: 0.02;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      
+
+      /* Reusable card surface */
+      .app-card {
+        background: linear-gradient(180deg, rgba(20, 26, 31, 0.72) 0%, rgba(13, 17, 21, 0.82) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.075);
+        box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.55);
+      }
+
+      .app-card-hover {
+        transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .app-card-hover:hover {
+        border-color: rgba(45, 212, 191, 0.32);
+        box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(45, 212, 191, 0.08);
+      }
+
+      /* Accessible focus indicator */
+      :focus-visible {
+        outline: 2px solid rgba(45, 212, 191, 0.7);
+        outline-offset: 2px;
+      }
+
+      ::selection {
+        background: rgba(45, 212, 191, 0.25);
+        color: #ffffff;
+      }
+
+      /* Custom scrollbar */
       ::-webkit-scrollbar {
-        width: 6px;
+        width: 8px;
+        height: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #0a0a0a; 
+        background: #07090b;
       }
       ::-webkit-scrollbar-thumb {
-        background: #333; 
-        border-radius: 3px;
+        background: #232d35;
+        border-radius: 999px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #444; 
+        background: #33424d;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
       }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+    <script type="importmap">
+      {
+        "imports": {
+          "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+        }
+      }
+    </script>
+  </head>
   <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

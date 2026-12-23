@@ -16,8 +16,8 @@ app.use(express.json());
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'fatima.ouali2002@gmail.com',
-    pass: 'ddkv bfot hyvo orgl' // App Password provided by user
+    user: process.env.GMAIL_USER || 'fatimaouali.it@gmail.com',
+    pass: process.env.GMAIL_PASSWORD
   }
 });
 
@@ -30,7 +30,7 @@ app.post('/api/contact', async (req, res) => {
 
   const mailOptions = {
     from: `"${name}" <${email}>`, // Sender address (will show as "Name <email>" but sent via your Gmail)
-    to: 'fatima.ouali2002@gmail.com', // Your email
+    to: process.env.GMAIL_USER || 'fatimaouali.it@gmail.com',
     replyTo: email,
     subject: `New Portfolio Message from ${name}`,
     text: `

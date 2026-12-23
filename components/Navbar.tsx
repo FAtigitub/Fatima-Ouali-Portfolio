@@ -7,84 +7,144 @@ const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 16);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', onKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen]);
+
   const navLinks = [
+    { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Skills', path: '/skills' },
-    { name: 'Works', path: '/portfolio' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Projects', path: '/portfolio' },
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 border-b ${
-      scrolled 
-        ? 'bg-dark-bg/80 backdrop-blur-md border-dark-border py-4' 
-        : 'bg-transparent border-transparent py-6'
-    }`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex justify-between items-center">
-          
-          {/* Elegant Logo */}
-          <div className="flex-shrink-0">
-            <Link to="/" className="text-2xl font-serif font-bold text-white tracking-wide hover:text-primary-400 transition-colors">
-              Fatima OUALI
+    <header className="fixed inset-x-0 top-0 z-50">
+      <nav
+        aria-label="Primary navigation"
+        className={`transition-all duration-300 ${
+          scrolled
+            ? 'bg-dark-bg/85 backdrop-blur-xl border-b border-white/[0.08] py-3 shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+            : 'bg-dark-bg/20 backdrop-blur-sm border-b border-transparent py-4'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+          <div className="flex justify-between items-center h-10">
+            {/* Brand */}
+            <Link
+              to="/"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-3 group"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary-400/30 bg-primary-500/10 font-serif text-sm font-bold text-primary-300 transition-colors group-hover:bg-primary-500/20 group-hover:border-primary-400/50">
+                FO
+              </span>
+              <span className="text-base sm:text-lg font-serif font-semibold text-white tracking-wide group-hover:text-primary-300 transition-colors">
+                Fatima Ouali
+              </span>
             </Link>
-          </div>
-          
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-10">
-            {navLinks.map((link) => (
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  end={link.path === '/'}
+                  className={({ isActive }) =>
+                    `px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                      isActive
+                        ? 'bg-white/[0.11] text-white shadow-sm'
+                        : 'text-dark-muted hover:text-white hover:bg-white/[0.04]'
+                    }`
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </div>
+
+            <div className="hidden md:flex items-center gap-3">
               <NavLink
-                key={link.name}
-                to={link.path}
-                className={({ isActive }) => 
-                  `text-sm font-medium tracking-wide transition-all duration-300 relative group ${isActive ? 'text-white' : 'text-dark-muted hover:text-white'}`
+                to="/contact"
+                className={({ isActive }) =>
+                  `px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 ${
+                    isActive
+                      ? 'bg-primary-400 text-black'
+                      : 'bg-white text-black hover:bg-primary-400'
+                  }`
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    {link.name}
-                    <span className={`absolute -bottom-2 left-0 h-[1px] bg-primary-400 transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-                  </>
-                )}
+                Contact
               </NavLink>
-            ))}
-          </div>
+            </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
+            {/* Mobile toggle */}
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white focus:outline-none"
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white hover:border-white/25 transition-colors"
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
             >
-              {isOpen ? <XIcon /> : <MenuIcon />}
+              {isOpen ? <XIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
             </button>
           </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 bg-dark-bg flex flex-col justify-center items-center space-y-8 animate-fade-in md:hidden">
-           {navLinks.map((link) => (
+        <div className="fixed inset-0 top-[72px] z-40 md:hidden bg-dark-bg/98 backdrop-blur-2xl border-t border-white/10 animate-fade-in">
+          <div className="flex flex-col px-6 py-8 space-y-2 h-full">
+            {navLinks.map((link) => (
               <NavLink
-                key={link.name}
+                key={link.path}
                 to={link.path}
+                end={link.path === '/'}
                 onClick={() => setIsOpen(false)}
-                className="text-3xl font-serif text-white hover:text-primary-400 transition-colors"
+                className={({ isActive }) =>
+                  `px-4 py-4 rounded-xl text-lg font-medium border transition-colors ${
+                    isActive
+                      ? 'bg-primary-500/10 border-primary-500/30 text-primary-300'
+                      : 'border-transparent text-gray-200 hover:bg-white/[0.04]'
+                  }`
+                }
               >
                 {link.name}
               </NavLink>
             ))}
+            <div className="pt-4">
+              <NavLink
+                to="/contact"
+                onClick={() => setIsOpen(false)}
+                className="flex w-full items-center justify-center rounded-full bg-white py-3.5 text-sm font-semibold text-black hover:bg-primary-400 transition-colors"
+              >
+                Contact
+              </NavLink>
+            </div>
+          </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 

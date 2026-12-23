@@ -16,14 +16,14 @@ export default async function handler(req, res) {
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-      user: process.env.GMAIL_USER || 'fatima.ouali2002@gmail.com', // Fallback for local dev if env not set
-      pass: process.env.GMAIL_PASSWORD || 'ddkv bfot hyvo orgl'
+      user: process.env.GMAIL_USER || 'fatimaouali.it@gmail.com', // Fallback for local dev if env not set
+      pass: process.env.GMAIL_PASSWORD
     }
   });
 
   const mailOptions = {
     from: `"${name}" <${email}>`,
-    to: process.env.GMAIL_USER || 'fatima.ouali2002@gmail.com',
+    to: process.env.GMAIL_USER || 'fatimaouali.it@gmail.com',
     replyTo: email,
     subject: `New Portfolio Message from ${name}`,
     text: `

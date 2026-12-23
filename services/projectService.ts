@@ -1,9 +1,9 @@
 import { INITIAL_PROJECTS, SKILL_CATEGORIES, EXPERIENCE } from '../constants';
 import { Project, SkillCategory, Experience } from '../types';
 
-const STORAGE_KEY = 'fatima_portfolio_projects';
-const SKILLS_STORAGE_KEY = 'fatima_portfolio_skills';
-const EXPERIENCE_STORAGE_KEY = 'fatima_portfolio_experience';
+const STORAGE_KEY = 'fatima_portfolio_projects_v5';
+const SKILLS_STORAGE_KEY = 'fatima_portfolio_skills_v5';
+const EXPERIENCE_STORAGE_KEY = 'fatima_portfolio_experience_v5';
 
 // Simulate database operations using LocalStorage
 export const getProjects = async (): Promise<Project[]> => {
